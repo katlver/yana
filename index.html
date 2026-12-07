@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Giullana Mae 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="floaters" aria-hidden="true"></div>
+
+  <section id="intro" class="screen">
+    <p class="hint">Psst… I made something just for you</p>
+    <button id="gift" aria-label="Open your gift">
+      <span class="lid"></span>
+      <span class="box"></span>
+    </button>
+    <p class="hint small">tap the gift 🎀</p>
+  </section>
+
+  <main id="main" class="screen hidden">
+    <h1 id="title"></h1>
+    <p id="message"></p>
+
+    <p id="countdown"></p>
+    <h2 class="sub">Tap the hearts 💌</h2>
+    <div id="cards"></div>
+
+    <div id="askRow">
+    <div id="ask">
+      <h2>Giullana Mae, will you go out with me on December 17? 💌</h2>
+      <div class="btns">
+        <button id="yes">Yes! 💖</button>
+        <button id="no">No</button>
+      </div>
+      <p id="answer"></p>
+      <div id="ticket" class="hidden">
+        <b>🎟️ ADMIT TWO</b>
+        <span>Giullana Mae Lorenzo + Keneth Dimaro</span>
+        <span>December 17 · Date night</span>
+        <i>Non-refundable. Unlimited smiles.</i>
+      </div>
+    </div>
+    <aside id="cat" class="hidden" aria-label="A happy dancing cat">
+      <div class="bubble">Purr-fect choice! 🐾</div>
+      <img id="catgif" src="cat.gif" alt="Cute cat" hidden>
+      <svg id="catsvg" viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg">
+        <g class="tail"><path d="M150 190 Q205 180 190 125" fill="none" stroke="#ff85b3" stroke-width="14" stroke-linecap="round"/><path d="M150 190 Q205 180 190 125" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
+        <g class="dance">
+          <ellipse cx="105" cy="175" rx="52" ry="44" fill="#fff" stroke="#ff85b3" stroke-width="3"/>
+          <path d="M105 192 C84 176 90 160 105 170 C120 160 126 176 105 192Z" fill="#ff85b3"/>
+          <ellipse cx="82" cy="215" rx="16" ry="9" fill="#fff" stroke="#ff85b3" stroke-width="3"/>
+          <ellipse cx="128" cy="215" rx="16" ry="9" fill="#fff" stroke="#ff85b3" stroke-width="3"/>
+          <g class="paw"><ellipse cx="160" cy="150" rx="11" ry="20" fill="#fff" stroke="#ff85b3" stroke-width="3" transform="rotate(-25 160 150)"/></g>
+          <polygon points="52,72 56,22 92,50" fill="#fff" stroke="#ff85b3" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="158,72 154,22 118,50" fill="#fff" stroke="#ff85b3" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="62,60 63,38 79,52" fill="#ffb3d1"/>
+          <polygon points="148,60 147,38 131,52" fill="#ffb3d1"/>
+          <ellipse cx="105" cy="98" rx="60" ry="50" fill="#fff" stroke="#ff85b3" stroke-width="3"/>
+          <g class="blink"><ellipse cx="80" cy="96" rx="7" ry="9" fill="#5a1233"/><ellipse cx="130" cy="96" rx="7" ry="9" fill="#5a1233"/>
+          <circle cx="82.5" cy="92" r="2.5" fill="#fff"/><circle cx="132.5" cy="92" r="2.5" fill="#fff"/></g>
+          <circle cx="62" cy="112" r="9" fill="#ff85b3" opacity=".55"/><circle cx="148" cy="112" r="9" fill="#ff85b3" opacity=".55"/>
+          <path d="M100 108 L110 108 L105 115Z" fill="#ff4d8d"/>
+          <path d="M105 115 Q105 125 96 123 M105 115 Q105 125 114 123" fill="none" stroke="#5a1233" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M44 104 L66 108 M44 118 L66 115 M166 108 L188 104 M166 115 L188 118" stroke="#ff85b3" stroke-width="2.5" stroke-linecap="round"/>
+          <g class="bow"><path d="M138 52 L162 40 L162 64Z M138 52 L114 40 L114 64Z" fill="#ff4d8d"/><circle cx="138" cy="52" r="6" fill="#c2185b"/></g>
+        </g>
+      </svg>
+    </aside>
+  </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
