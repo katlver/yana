@@ -213,7 +213,7 @@ document.addEventListener("keydown", (e) => e.key === "Escape" && $("lb").classL
 /* ---------- Background music ----------
    Option A (easiest, no upload): paste the YouTube video ID of the song below.
    Option B: upload a file named song.mp3 next to index.html and leave YT_ID empty. */
-const YT_ID = ""; // e.g. for youtube.com/watch?v=AbC123xyz_- paste AbC123xyz_-
+const YT_ID = "QPsP7I6e52Y"; // e.g. for youtube.com/watch?v=AbC123xyz_- paste AbC123xyz_-
 let yt = null, ytReady = false;
 if (YT_ID) {
   const d = document.createElement("div");
