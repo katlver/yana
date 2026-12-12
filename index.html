@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffb3d1">
   <title>For Giullana Mae 💖</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,6 +11,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="orc" viewBox="0 0 100 100"><g fill="#e9a8ff" stroke="#b44fd6" stroke-width="1.5"><ellipse cx="50" cy="24" rx="13" ry="22"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(288 50 50)"/></g><ellipse cx="50" cy="56" rx="11" ry="9" fill="#ff4d8d"/><circle cx="50" cy="47" r="4" fill="#ffe27a"/></symbol></svg>
+  <svg class="bouquet l" viewBox="0 0 200 240" aria-hidden="true"><g fill="none" stroke="#4d9e5f" stroke-width="4" stroke-linecap="round"><path d="M100 240C98 190 70 150 55 105"/><path d="M100 240C100 180 100 130 100 68"/><path d="M100 240C104 190 130 160 148 121"/></g><path d="M100 220C70 215 55 195 48 175C80 180 98 198 100 220Z" fill="#6bbf7a"/><path d="M102 222C130 216 148 198 156 180C124 184 104 200 102 222Z" fill="#6bbf7a"/><use href="#orc" x="20" y="70" width="70" height="70"/><use href="#orc" x="62" y="30" width="76" height="76"/><use href="#orc" x="112" y="85" width="72" height="72"/><path d="M84 226L116 226L108 240L92 240Z" fill="#ff4d8d"/></svg>
+  <svg class="bouquet r" viewBox="0 0 200 240" aria-hidden="true"><g fill="none" stroke="#4d9e5f" stroke-width="4" stroke-linecap="round"><path d="M100 240C98 190 70 150 55 105"/><path d="M100 240C100 180 100 130 100 68"/><path d="M100 240C104 190 130 160 148 121"/></g><path d="M100 220C70 215 55 195 48 175C80 180 98 198 100 220Z" fill="#6bbf7a"/><path d="M102 222C130 216 148 198 156 180C124 184 104 200 102 222Z" fill="#6bbf7a"/><use href="#orc" x="20" y="70" width="70" height="70"/><use href="#orc" x="62" y="30" width="76" height="76"/><use href="#orc" x="112" y="85" width="72" height="72"/><path d="M84 226L116 226L108 240L92 240Z" fill="#ff4d8d"/></svg>
   <div id="floaters" aria-hidden="true"></div>
 
   <section id="intro" class="screen">
@@ -29,12 +33,23 @@
     <h2 class="sub">Tap the hearts 💌</h2>
     <div id="cards"></div>
 
+    <section id="gallery">
+      <h2 class="sub"><svg class="orc-s"><use href="#orc"/></svg>My favorite person 📸<svg class="orc-s"><use href="#orc"/></svg></h2>
+      <p class="tapme">tap a polaroid ✨</p>
+      <div id="wall"></div>
+    </section>
+
+    <section id="spotify">
+      <h2 class="sub">our song 🎧</h2>
+      <button class="spot" id="spot" aria-label="Open Spotify code bigger"><img src="images/spotify.webp" alt="Spotify code on an orchid photo" loading="lazy" decoding="async"><span>scan it on Spotify, then press play</span></button>
+    </section>
+
     <div id="askRow">
     <div id="ask">
       <h2>Giullana Mae, will you go out with me on December 17? 💌</h2>
       <div class="btns">
-        <button id="yes">Yes! 💖</button>
-        <button id="no">No</button>
+        <button id="yes">yes!! 💗</button>
+        <button id="no">no</button>
       </div>
       <p id="answer"></p>
       <div id="ticket" class="hidden">
@@ -72,6 +87,10 @@
     </aside>
   </div>
   </main>
+
+  <div id="lb" class="hidden" role="dialog" aria-label="Photo"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+  <audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+  <button id="music" class="hidden" aria-label="Toggle music">🎵</button>
 
   <script src="script.js"></script>
 </body>
