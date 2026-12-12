@@ -197,10 +197,10 @@ PICS.forEach(([n, cap], i) => {
   b.className = "polaroid";
   b.dataset.i = i;
   b.style.setProperty("--d", (i % 5) * 0.4 + "s");
-  b.innerHTML = `<img src="images/p${n}.webp" alt="${cap}" loading="lazy" decoding="async"><span>${cap}</span>`;
+  b.innerHTML = `<img src="p${n}.webp" alt="${cap}" loading="lazy" decoding="async"><span>${cap}</span>`;
   b.addEventListener("click", (e) => {
     burst(e.clientX, e.clientY, 14);
-    $("lbimg").src = `images/p${n}.webp`;
+    $("lbimg").src = `p${n}.webp`;
     $("lbcap").textContent = cap;
     $("lb").classList.remove("hidden");
   });
@@ -210,23 +210,40 @@ PICS.forEach(([n, cap], i) => {
 $("lb").addEventListener("click", () => $("lb").classList.add("hidden"));
 document.addEventListener("keydown", (e) => e.key === "Escape" && $("lb").classList.add("hidden"));
 
-/* ---------- Background music: put song.mp3 next to index.html ---------- */
+/* ---------- Background music ----------
+   Option A (easiest, no upload): paste the YouTube video ID of the song below.
+   Option B: upload a file named song.mp3 next to index.html and leave YT_ID empty. */
+const YT_ID = ""; // e.g. for youtube.com/watch?v=AbC123xyz_- paste AbC123xyz_-
+let yt = null, ytReady = false;
+if (YT_ID) {
+  const d = document.createElement("div");
+  d.id = "ytp";
+  d.style.cssText = "position:fixed;left:-300px;bottom:0;width:200px;height:200px;pointer-events:none";
+  document.body.appendChild(d);
+  const t = document.createElement("script");
+  t.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(t);
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player("ytp", { width: 200, height: 200, videoId: YT_ID,
+      playerVars: { loop: 1, playlist: YT_ID, playsinline: 1 }, events: { onReady: () => (ytReady = true) } });
+  };
+}
 const bgm = $("bgm"), mbtn = $("music");
 bgm.volume = 0.6;
-const setMusic = (on) => { mbtn.classList.toggle("on", on); mbtn.textContent = on ? "🎵" : "🔇"; };
-$("gift").addEventListener("click", () => {
-  mbtn.classList.remove("hidden");
-  bgm.play().then(() => setMusic(true)).catch(() => setMusic(false));
-});
-mbtn.addEventListener("click", () => {
-  if (bgm.paused) bgm.play().then(() => setMusic(true)).catch(() => {});
-  else { bgm.pause(); setMusic(false); }
-});
-bgm.addEventListener("error", () => mbtn.remove());
+let playing = false;
+const setMusic = (on) => { playing = on; mbtn.classList.toggle("on", on); mbtn.textContent = on ? "🎵" : "🔇"; };
+const startMusic = () => {
+  if (YT_ID) { if (yt && ytReady) { yt.playVideo(); setMusic(true); } }
+  else bgm.play().then(() => setMusic(true)).catch(() => setMusic(false));
+};
+const stopMusic = () => { if (YT_ID) { yt && ytReady && yt.pauseVideo(); } else bgm.pause(); setMusic(false); };
+$("gift").addEventListener("click", () => { mbtn.classList.remove("hidden"); startMusic(); });
+mbtn.addEventListener("click", () => (playing ? stopMusic() : startMusic()));
+bgm.addEventListener("error", () => { if (!YT_ID) mbtn.remove(); });
 
 /* Spotify code: tap to enlarge so it's easy to scan */
 $("spot").addEventListener("click", () => {
-  $("lbimg").src = "images/spotify.webp";
+  $("lbimg").src = "spotify.webp";
   $("lbcap").textContent = "scan with Spotify 🎧";
   $("lb").classList.remove("hidden");
 });
