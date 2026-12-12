@@ -21,7 +21,7 @@ const CONFIG = {
 
 const $ = (id) => document.getElementById(id);
 const rand = (a, b) => Math.random() * (b - a) + a;
-const HEARTS = ["💖", "💗", "💕", "💘", "🌸", "✨", "🎀", "💓"];
+const HEARTS = ["🪻", "🌺", "💖", "💗", "💕", "💘", "🌸", "✨", "🎀", "💓"];
 
 /* Floating background hearts */
 function spawnFloater() {
@@ -177,4 +177,56 @@ $("yes").addEventListener("click", () => {
   $("askRow").classList.add("said-yes");
   $("cat").classList.remove("hidden");
   setTimeout(() => $("askRow").scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+});
+
+/* ---------- Polaroid wall: edit photos and captions here ---------- */
+const PICS = [
+  [9, "main character 🌙"], [11, "that look 🥹"], [8, "night market glow ✨"], [7, "chin on hand, heart gone"],
+  [13, "tilted & dreamy"], [14, "sideways, still perfect"], [15, "silly mode 😛"], [16, "caught mid-glance"],
+  [17, "stop being cute 😤"], [10, "the pout 🥺"], [12, "pout level: max"], [1, "shhh… 🤫"],
+  [2, "mirror, mirror 🪞"], [3, "surprise! 😮"], [4, "hair flip ✨"], [6, "sleepy cutie 🌷"], [5, "shy mode 🙈"],
+];
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  const el = e.target;
+  setTimeout(() => el.classList.add("in"), (el.dataset.i % 4) * 120);
+  io.unobserve(el);
+}), { threshold: 0.15 });
+PICS.forEach(([n, cap], i) => {
+  const b = document.createElement("button");
+  b.className = "polaroid";
+  b.dataset.i = i;
+  b.style.setProperty("--d", (i % 5) * 0.4 + "s");
+  b.innerHTML = `<img src="images/p${n}.webp" alt="${cap}" loading="lazy" decoding="async"><span>${cap}</span>`;
+  b.addEventListener("click", (e) => {
+    burst(e.clientX, e.clientY, 14);
+    $("lbimg").src = `images/p${n}.webp`;
+    $("lbcap").textContent = cap;
+    $("lb").classList.remove("hidden");
+  });
+  $("wall").appendChild(b);
+  io.observe(b);
+});
+$("lb").addEventListener("click", () => $("lb").classList.add("hidden"));
+document.addEventListener("keydown", (e) => e.key === "Escape" && $("lb").classList.add("hidden"));
+
+/* ---------- Background music: put song.mp3 next to index.html ---------- */
+const bgm = $("bgm"), mbtn = $("music");
+bgm.volume = 0.6;
+const setMusic = (on) => { mbtn.classList.toggle("on", on); mbtn.textContent = on ? "🎵" : "🔇"; };
+$("gift").addEventListener("click", () => {
+  mbtn.classList.remove("hidden");
+  bgm.play().then(() => setMusic(true)).catch(() => setMusic(false));
+});
+mbtn.addEventListener("click", () => {
+  if (bgm.paused) bgm.play().then(() => setMusic(true)).catch(() => {});
+  else { bgm.pause(); setMusic(false); }
+});
+bgm.addEventListener("error", () => mbtn.remove());
+
+/* Spotify code: tap to enlarge so it's easy to scan */
+$("spot").addEventListener("click", () => {
+  $("lbimg").src = "images/spotify.webp";
+  $("lbcap").textContent = "scan with Spotify 🎧";
+  $("lb").classList.remove("hidden");
 });
